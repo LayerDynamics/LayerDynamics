@@ -16,7 +16,7 @@
   width: 100%;
   max-width: 760px;
   margin-block: auto;
-  padding: 112px clamp(24px, 6vw, 48px) 88px;
+  padding: calc(112px + env(safe-area-inset-top)) clamp(24px, 6vw, 48px) calc(160px + env(safe-area-inset-bottom));
   text-align: center;
 }
 .hire-overlay__eyebrow {
@@ -47,6 +47,10 @@
   padding: 0;
 }
 .hire-overlay__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 8px;
   font-family: var(--mono);
   font-size: 14px;
   letter-spacing: 0.02em;

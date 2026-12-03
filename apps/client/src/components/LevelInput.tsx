@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLevels } from '../stores/useLevels'
+import { usePortalOverlay } from '../stores/usePortalOverlay'
 import { scrollProgress, setScroll } from '../stores/levelScroll'
 
 /**
@@ -34,6 +35,7 @@ export default function LevelInput() {
     }
 
     const apply = (deltaForward: number) => {
+      if (usePortalOverlay.getState().openApp) return
       const s = useLevels.getState()
       if (s.locked || s.phase === 'transition') return
       const before = scrollProgress.current
@@ -81,7 +83,7 @@ export default function LevelInput() {
     const onKey = (e: KeyboardEvent) => {
       // Typing/cursor keys inside the form overlay must reach the input, not move
       // levels (otherwise Space/Arrows would be hijacked).
-      if ((e.target as Element | null)?.closest?.('[data-level-overlay]')) return
+      if ((e.target as Element | null)?.closest?.('[data-level-overlay], button, a, input, textarea, select')) return
       if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
         e.preventDefault()
         apply(KEY_STEP)

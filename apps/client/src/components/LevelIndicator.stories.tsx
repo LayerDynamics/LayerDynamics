@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, within } from 'storybook/test'
+import { expect, within, userEvent } from 'storybook/test'
 import LevelIndicator from './LevelIndicator'
 import { withLevels } from '../../.storybook/decorators'
 import { useLevels } from '../stores/useLevels'
@@ -64,14 +64,24 @@ export const OtherWork: Story = {
   },
 }
 
-/** Terminal level (Contact): the indicator hides itself — that level is the
- *  contact overlay (HireMeOverlay), so the fixed counter would float
- *  over the contact links. */
+/** Contact keeps explicit navigation to earlier sections. */
 export const Contact: Story = {
   args: { level: 3 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    expect(canvas.queryByText('04 / 04')).not.toBeInTheDocument()
-    expect(canvasElement.querySelector('.level-indicator')).toBeNull()
+    expect(canvas.getByText('04 / 04')).toBeInTheDocument()
+    expect(canvas.getByRole('button', { name: 'Go to Contact' })).toHaveAttribute('aria-current', 'step')
+  },
+}
+
+/** Each section is an actual keyboard/touch control backed by the scene store. */
+export const Navigate: Story = {
+  args: { level: 0 },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to Other Work' }))
+    expect(useLevels.getState().index).toBe(2)
+    expect(canvas.getByText('03 / 04')).toBeInTheDocument()
+    expect(canvas.getByRole('button', { name: 'Go to Other Work' })).toHaveAttribute('aria-current', 'step')
   },
 }

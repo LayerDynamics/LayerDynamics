@@ -546,3 +546,69 @@
     font-size: 12px;
   }
 }
+
+/* Phone portal copy stays in CSS pixels while its frame remains in the scene. */
+.portal-card {
+  width: min(76vw, 360px);
+  box-sizing: border-box;
+  padding: 12px;
+  text-align: left;
+  color: var(--text);
+  font-family: var(--sans);
+}
+.portal-card h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; color: var(--text-h); }
+.portal-card p { margin: 0 0 12px; font-size: 16px; line-height: 1.4; }
+.portal-card button {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 44px; width: 100%; padding: 8px 12px; border-radius: 8px;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--bg-0);
+  font: 600 14px/1.4 var(--sans); cursor: pointer;
+}
+.portal-card button:focus-visible { outline: 2px solid var(--text-h); outline-offset: 4px; }
+
+/* The controls share touch sizing and focus across 3D and routed content. */
+.nav { padding-top: max(12px, env(safe-area-inset-top)); }
+.nav__brand { min-width: var(--touch-target); min-height: var(--touch-target); }
+.nav__link { display: inline-flex; align-items: center; min-height: var(--touch-target); }
+.nav__link:focus-visible, .nav__brand:focus-visible,
+.level-indicator__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.landing { height: 100dvh; }
+.level-indicator { pointer-events: auto; gap: 8px; padding: 4px 12px; bottom: max(16px, env(safe-area-inset-bottom)); }
+.level-indicator__name, .level-indicator__count { white-space: nowrap; }
+.level-indicator__rail { gap: 0; }
+.level-indicator__dot { position: relative; width: var(--touch-target); height: var(--touch-target); border: 0; background: transparent; cursor: pointer; }
+.level-indicator__dot::before { content: ''; position: absolute; width: 6px; height: 6px; inset: 0; margin: auto; border-radius: 50%; background: var(--text-dim); }
+.level-indicator__dot[data-on] { background: transparent; transform: none; }
+.level-indicator__dot[data-on]::before { background: var(--accent); transform: scale(1.35); }
+.level-indicator__short { display: none; }
+.landing-intro { display: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  .nav { padding-inline: max(16px, env(safe-area-inset-left)); }
+  .nav__links { gap: 8px; }
+  .landing-intro { display: block; position: fixed; z-index: 9; top: calc(88px + env(safe-area-inset-top)); left: 24px; right: 24px; pointer-events: none; }
+  .landing-intro h1 { margin: 0 0 8px; font: 600 clamp(26px, 7vw, 36px)/1.15 var(--sans); color: var(--text-h); }
+  .landing-intro p { margin: 0; font: 400 16px/1.5 var(--sans); color: var(--text); }
+  .landing-intro .landing-intro__eyebrow { margin-bottom: 8px; font: 500 12px/1.4 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+  .level-indicator { width: min(360px, calc(100% - 32px)); box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; row-gap: 0; padding: 8px; border-radius: 16px; background: var(--bg-1); }
+  .level-indicator__name { padding-inline: 8px; }
+  .level-indicator__count { padding-right: 8px; }
+  .level-indicator__rail { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .level-indicator__dot { width: 100%; border-radius: 8px; font: 500 12px/1.4 var(--mono); color: var(--text); }
+  .level-indicator__dot::before { display: none; }
+  .level-indicator__short { display: inline; }
+  .level-indicator__dot[data-on] { color: var(--bg-0); background: var(--accent); }
+  .scroll-hint { bottom: calc(116px + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing-intro { display: none; }
+  .level-indicator { display: flex; width: auto; padding: 0 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  .level-indicator__name, .level-indicator__count { display: none; }
+  .level-indicator__rail { display: flex; }
+  .level-indicator__dot { width: 72px; }
+  .portal-card { width: min(36vw, 320px); padding: 8px 12px; }
+  .portal-card h2 { font-size: 22px; }
+  .portal-card p { font-size: 16px; }
+}
+
+/* The supplied logo uses black strokes; invert it on the dark site surface. */
+.nav__logo { filter: invert(1) drop-shadow(0 0 10px rgba(255, 103, 80, .6)); }

@@ -6,6 +6,7 @@ import LevelCamera from '../LevelCamera/LevelCamera'
 import LevelStage from '../LevelStage/LevelStage'
 import { brand } from '../../../styles/brand'
 import { useScene } from '../../../stores/useScene'
+import { useMediaQuery } from '../../../hooks/useMediaQuery'
 
 /**
  * In-Canvas composition root for the level system: background, lights, the
@@ -15,6 +16,7 @@ import { useScene } from '../../../stores/useScene'
  */
 export default function LevelScene() {
   const setReady = useScene((s) => s.setReady)
+  const phone = useMediaQuery('(max-width: 700px), (pointer: coarse)')
 
   useEffect(() => {
     const t = setTimeout(() => setReady(true), 250)
@@ -29,7 +31,7 @@ export default function LevelScene() {
       <LayeredBackdrop />
       <LevelCamera />
       <LevelStage />
-      <Effects />
+      <Effects multisampling={phone ? 0 : 4} />
     </>
   )
 }

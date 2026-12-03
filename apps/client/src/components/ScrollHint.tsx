@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useLevels } from '../stores/useLevels'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 
 /**
  * One-time onboarding cue: a downward chevron stack ("VVV") that nudges the
@@ -11,6 +13,8 @@ import { useEffect, useState } from 'react'
  */
 export default function ScrollHint() {
   const [dismissed, setDismissed] = useState(false)
+  const index = useLevels((s) => s.index)
+  const touch = useMediaQuery('(pointer: coarse)')
 
   useEffect(() => {
     if (dismissed) return
@@ -28,9 +32,11 @@ export default function ScrollHint() {
     }
   }, [dismissed])
 
+  if (index !== 0) return null
+
   return (
     <div className={`scroll-hint${dismissed ? ' scroll-hint--hidden' : ''}`} aria-hidden>
-      <span className="scroll-hint__label">Scroll</span>
+      <span className="scroll-hint__label">{touch ? 'Swipe up to print' : 'Scroll'}</span>
       <span className="scroll-hint__chevrons">
         {[0, 1, 2].map((i) => (
           <svg key={i} viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">

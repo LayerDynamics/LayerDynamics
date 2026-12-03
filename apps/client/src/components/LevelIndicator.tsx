@@ -18,21 +18,24 @@ export default function LevelIndicator() {
   const index = Math.min(Math.max(rawIndex, 0), LEVEL_COUNT - 1)
   const id = LEVELS[index].id
 
-  // The contact (last) level is the contact overlay (HireMeOverlay);
-  // the fixed indicator would float over the contact links, so hide it there.
-  if (index === LEVEL_COUNT - 1) return null
+  // Contact reserves bottom space for the same explicit navigation.
 
   return (
-    <div className="level-indicator" aria-live="polite">
+    <nav className="level-indicator" aria-label="Portfolio sections">
       <span className="level-indicator__name">{LABELS[id]}</span>
       <span className="level-indicator__count mono">
         {String(index + 1).padStart(2, '0')} / {String(LEVEL_COUNT).padStart(2, '0')}
       </span>
-      <span className="level-indicator__rail" aria-hidden>
+      <span className="level-indicator__rail">
         {LEVELS.map((l, i) => (
-          <span key={l.id} className="level-indicator__dot" data-on={i === index || undefined} />
+          <button key={l.id} className="level-indicator__dot" type="button"
+            aria-label={`Go to ${LABELS[l.id]}`} aria-current={i === index ? 'step' : undefined}
+            data-on={i === index || undefined}
+            onClick={() => useLevels.setState({ index: i, phase: 'live', direction: null, locked: false, swapped: false })}>
+            <span className="level-indicator__short">{['Intro', 'Stack', 'Demos', 'Contact'][i]}</span>
+          </button>
         ))}
       </span>
-    </div>
+    </nav>
   )
 }

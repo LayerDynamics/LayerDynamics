@@ -38,9 +38,10 @@ export const Open: Story = {
     await expect(repo).toHaveAttribute('target', '_blank')
 
     // wasmos has no siteUrl in the catalog → no "Go to site" action.
-    await expect(body.queryByRole('link', { name: /go to site/i })).toBeNull()
+    await expect(body.queryByRole('link', { name: /open site/i })).toBeNull()
 
     const close = body.getByRole('button', { name: /close/i })
+    await expect(close).toHaveFocus()
     await userEvent.click(close)
     await expect(usePortalOverlay.getState().openApp).toBeNull()
   },
@@ -58,7 +59,7 @@ export const Forge: Story = {
     await expect(dialog).toHaveAttribute('aria-label', 'Forge')
 
     // "Go to site" points at the live site and opens in a new tab.
-    const site = body.getByRole('link', { name: /go to site/i })
+    const site = body.getByRole('link', { name: /open site/i })
     await expect(site).toHaveAttribute('href', 'https://forge-deno.com')
     await expect(site).toHaveAttribute('target', '_blank')
     await expect(site).toHaveAttribute('rel', expect.stringContaining('noreferrer'))
@@ -68,6 +69,7 @@ export const Forge: Story = {
     await expect(site.compareDocumentPosition(repo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     const close = body.getByRole('button', { name: /close/i })
+    await expect(close).toHaveFocus()
     await userEvent.click(close)
     await expect(usePortalOverlay.getState().openApp).toBeNull()
   },
@@ -81,5 +83,28 @@ export const Closed: Story = {
   },
   play: async () => {
     await expect(document.body.querySelector('.portal-overlay')).toBeNull()
+  },
+}
+
+/** Opening a demo makes the existing page inert and restores it on close. */
+export const BackgroundIsInert: Story = {
+  render: () => {
+    usePortalOverlay.setState({ openApp: 'forge', providerOrigin: 'http://127.0.0.1:1' })
+    return <><button data-modal-background>Background action</button><PortalOverlay /></>
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(document.body)
+    const close = await body.findByRole('button', { name: 'Close' })
+    const background = canvasElement.querySelector<HTMLElement>('[data-modal-background]')!
+    expect(background.closest('[inert]')).not.toBeNull()
+    background.focus()
+    expect(close).toHaveFocus()
+    const endGuard = document.querySelector<HTMLButtonElement>('[aria-label="Return to demo controls"]')!
+    endGuard.focus()
+    expect(body.getByRole('link', { name: /open site/i })).toHaveFocus()
+    await userEvent.click(close)
+    expect(background.closest('[inert]')).toBeNull()
+    background.focus()
+    expect(background).toHaveFocus()
   },
 }

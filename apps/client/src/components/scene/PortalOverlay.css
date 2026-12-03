@@ -84,7 +84,7 @@
 .portal-overlay__repo {
   display: inline-flex;
   align-items: center;
-  height: 36px;
+  height: var(--touch-target);
   padding: 0 14px;
   border: 1px solid rgba(255, 103, 80, 0.5);
   border-radius: 8px;
@@ -117,7 +117,7 @@
 .portal-overlay__site {
   display: inline-flex;
   align-items: center;
-  height: 36px;
+  height: var(--touch-target);
   padding: 0 14px;
   border: 1px solid #ff6750;
   border-radius: 8px;
@@ -150,8 +150,8 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: transparent;
   color: #fff;
-  width: 36px;
-  height: 36px;
+  width: var(--touch-target);
+  height: var(--touch-target);
   border-radius: 8px;
   font-size: 22px;
   line-height: 1;
@@ -222,13 +222,32 @@
   }
   .portal-overlay__site,
   .portal-overlay__repo {
-    height: 32px;
+    height: var(--touch-target);
     padding: 0 10px;
     font-size: 11px;
     letter-spacing: 0.04em;
   }
   .portal-overlay__close {
-    width: 32px;
-    height: 32px;
+    width: var(--touch-target);
+    height: var(--touch-target);
   }
+}
+
+.portal-overlay { height: 100dvh; box-sizing: border-box; }
+.portal-overlay__site:focus-visible, .portal-overlay__repo:focus-visible,
+.portal-overlay__close:focus-visible { outline: 2px solid var(--text-h); outline-offset: 2px; }
+@media (max-width: 540px) {
+  .portal-overlay__bar { padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); }
+  .portal-overlay__actions { gap: 8px; }
+  .portal-overlay__title { font-size: 13px; min-width: 0; }
+  .portal-overlay__body { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-overlay, .portal-overlay__panel { animation: none; }
+}
+
+/* Focus guards receive native Tab exits from cross-origin guest documents. */
+.portal-overlay__focus-guard {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }

@@ -14,10 +14,10 @@ const goToHire = () =>
   })
 
 export default function Nav() {
-  const onDetail = useLocation().pathname.startsWith('/projects/')
+  const onDetail = useLocation().pathname !== '/'
   return (
     <header className="nav">
-      <Link to="/" className="nav__brand" aria-label="Layer Dynamics — home">
+      <Link to="/" onClick={() => useLevels.setState({ index: 0, phase: 'live', direction: null, locked: false, swapped: false })} className="nav__brand" aria-label="Layer Dynamics — home">
         <img src="/layerdynamics-logo.svg" alt="" className="nav__logo" />
         <span className="nav__name">
           Layer<span className="nav__name-dim">Dynamics</span>

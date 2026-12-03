@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, within } from 'storybook/test'
+import { usePortalOverlay } from '../../../stores/usePortalOverlay'
 import { PortalShowcase } from './PortalShowcase'
 import { withCanvas } from '../../../../.storybook/decorators'
 import { sceneSmokeTest } from '../../../../.storybook/sceneTest'
@@ -48,4 +50,18 @@ export const Forge: Story = {
 export const Inert: Story = {
   args: { app: undefined, providerOrigin: undefined },
   play: sceneSmokeTest,
+}
+
+/** CSS-pixel copy and a real launch control, including keyboard activation. */
+export const ReadableTouchCard: Story = {
+  args: { app: 'wasmos', readable: true, size: [4, 2.6] },
+  play: async () => {
+    const body = within(document.body)
+    const launch = await body.findByRole('button', { name: /launch WASM_OS/i })
+    expect(launch.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    launch.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(usePortalOverlay.getState().openApp).toBe('wasmos')
+    usePortalOverlay.getState().close()
+  },
 }

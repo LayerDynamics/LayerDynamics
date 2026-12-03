@@ -7,6 +7,8 @@ export interface PortalSlot {
 // otherWork camera frames a 12.6 × 9.5 world box (useLevels.ts). Keep cards inside it.
 const FRAME_W = 12.6
 const FRAME_H = 9.5
+/** Taller phone cards reserve room for CSS-pixel text and 44px controls. */
+export const PORTAL_PORTRAIT_HEIGHT = 15.8
 const Z = 0.6 // matches PortalShowcase default depth
 
 /**
@@ -28,7 +30,7 @@ export function portalLayout(n: number, aspect: number): PortalSlot[] {
     // cards scale up instead of crushing"). Card aspect goes wide/short here — the
     // height is divided across the column, the width is NOT derived from it.
     const w = FRAME_W * 0.9
-    const h = (FRAME_H - gap * (n - 1)) / n
+    const h = (PORTAL_PORTRAIT_HEIGHT - gap * (n - 1)) / n
     const total = h * n + gap * (n - 1)
     for (let i = 0; i < n; i++) {
       const y = total / 2 - h / 2 - i * (h + gap)

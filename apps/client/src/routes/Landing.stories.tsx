@@ -44,7 +44,7 @@ export const HeroLevel: Story = {
     await sceneSmokeTest({ canvasElement })
     const canvas = within(canvasElement)
     // The DOM indicator agrees with the active level.
-    expect(canvas.getByText(/layer dynamics/i)).toBeInTheDocument()
+    expect(within(canvas.getByRole('navigation', { name: 'Portfolio sections' })).getByText('Layer Dynamics')).toBeInTheDocument()
     expect(canvas.getByText('01 / 04')).toBeInTheDocument()
   },
 }

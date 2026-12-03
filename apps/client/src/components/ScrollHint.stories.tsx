@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
 import ScrollHint from './ScrollHint'
+import { withLevels } from '../../.storybook/decorators'
 
 /**
  * One-time "VVV" scroll cue shown on the landing before the visitor's first
@@ -10,6 +11,7 @@ import ScrollHint from './ScrollHint'
 const meta = {
   title: 'DOM/ScrollHint',
   component: ScrollHint,
+  decorators: [withLevels],
   parameters: { layout: 'fullscreen', a11y: { test: 'error' } },
 } satisfies Meta<typeof ScrollHint>
 
@@ -37,5 +39,13 @@ export const DismissesOnScroll: Story = {
     await waitFor(() =>
       expect(hint?.classList.contains('scroll-hint--hidden')).toBe(true),
     )
+  },
+}
+
+/** Direct section navigation must never carry the printer cue into another level. */
+export const HiddenOutsideIntro: Story = {
+  parameters: { levels: { index: 2 } },
+  play: async ({ canvasElement }) => {
+    expect(canvasElement.querySelector('.scroll-hint')).toBeNull()
   },
 }

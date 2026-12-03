@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { portalLayout } from './portalLayout'
+import { portalLayout, PORTAL_PORTRAIT_HEIGHT } from './portalLayout'
 
 describe('portalLayout', () => {
   it('places two cards side-by-side in landscape (aspect >= 1)', () => {
@@ -14,11 +14,11 @@ describe('portalLayout', () => {
     expect(l[0].position[0]).toBeCloseTo(l[1].position[0]) // same column (equal x)
     expect(l[0].position[1]).toBeGreaterThan(l[1].position[1]) // distinct rows
   })
-  it('keeps stacked content within the otherWork frame (fitWidth 12.6, fitHeight 9.5)', () => {
+  it('keeps taller readable phone cards within the portrait camera frame', () => {
     const l = portalLayout(2, 390 / 844)
     for (const c of l) {
       expect(Math.abs(c.position[0]) + c.size[0] / 2).toBeLessThanOrEqual(12.6 / 2)
-      expect(Math.abs(c.position[1]) + c.size[1] / 2).toBeLessThanOrEqual(9.5 / 2)
+      expect(Math.abs(c.position[1]) + c.size[1] / 2).toBeLessThanOrEqual(PORTAL_PORTRAIT_HEIGHT / 2 + 1e-9)
     }
   })
   it('keeps side-by-side content within the otherWork frame in landscape', () => {

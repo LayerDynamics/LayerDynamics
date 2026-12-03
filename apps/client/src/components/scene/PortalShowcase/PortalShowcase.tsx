@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Text } from '@react-three/drei'
+import { Html, Text } from '@react-three/drei'
+import { useMediaQuery } from '../../../hooks/useMediaQuery'
 import { PortalEdge, getPortalData, roundedRectGeometry } from '@layerdynamics/portal'
 import { usePortalOverlay } from '../../../stores/usePortalOverlay'
 import { brand } from '../../../styles/brand'
@@ -16,6 +17,8 @@ interface Props {
   providerOrigin?: string
   position?: [number, number, number]
   size?: [number, number]
+  /** Readable CSS-pixel content, automatic on touch/phone screens. */
+  readable?: boolean
 }
 
 /**
@@ -30,9 +33,12 @@ export function PortalShowcase({
   providerOrigin = ENV_ORIGIN,
   position = [0, 0, 0.6],
   size = [4, 2.6],
+  readable,
 }: Props) {
   const open = usePortalOverlay((s) => s.open)
+  const phone = useMediaQuery('(max-width: 700px), (pointer: coarse)')
   const [hover, setHover] = useState(false)
+  const showHtml = readable ?? phone
 
   // Pointer affordance — restore the cursor on unmount/leave so it never sticks.
   useEffect(() => {
@@ -74,6 +80,21 @@ export function PortalShowcase({
 
       <PortalEdge width={w} height={h} intensity={hover ? 2 : 1.1} radius={radius} />
 
+      {showHtml ? (
+        <Html center position={[0, 0, 0.04]} zIndexRange={[8, 0]}>
+          <article className="portal-card" aria-label={label}>
+            <h2>{label}</h2>
+            <p>{app === 'wasmos'
+              ? 'A real OS in your browser: Rust microkernel, Unix shell, and windowed apps.'
+              : app === 'forge'
+                ? 'Build desktop apps with TypeScript, Rust, and Deno. Explore the live documentation.'
+                : description}</p>
+            <button type="button" data-level-overlay onClick={() => open(app, providerOrigin)}>
+              {app === 'forge' ? 'Explore Forge' : `Launch ${label}`} <span aria-hidden>↗</span>
+            </button>
+          </article>
+        </Html>
+      ) : (<>
       <Text
         font={FONT_MED}
         position={[0, h * 0.33, 0.02]}
@@ -113,6 +134,7 @@ export function PortalShowcase({
       >
         {hover ? 'CLICK TO OPEN ↗' : 'OPEN ↗'}
       </Text>
+      </>)}
     </group>
   )
 }

@@ -1,11 +1,9 @@
 import { useThree } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
 import LanguageLogo from './LanguageLogo'
 import { useLanguageNav } from '../../../stores/useLanguageNav'
 import {
   languageById,
   languageOrder,
-  languages,
   type LanguageDef,
   type LanguageId,
 } from '../../../data/languages'
@@ -65,5 +63,4 @@ export default function LanguagesLevel({
   )
 }
 
-// Warm the GPU/HTTP cache for every logo so entering the level doesn't pop.
-languages.forEach((l) => useGLTF.preload(l.glb))
+// Logo assets load when this level mounts, keeping the initial hero download small.

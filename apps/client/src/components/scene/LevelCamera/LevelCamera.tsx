@@ -1,5 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { MathUtils, PerspectiveCamera, Vector3 } from 'three'
+import { PORTAL_PORTRAIT_HEIGHT } from '../PortalShowcase/portalLayout'
+import { useMediaQuery } from '../../../hooks/useMediaQuery'
 import { useLevels, LEVELS } from '../../../stores/useLevels'
 
 const target = new Vector3()
@@ -20,6 +22,7 @@ const DESIGN_ASPECT = 16 / 9
  */
 export default function LevelCamera() {
   const index = useLevels((s) => s.index)
+  const coarse = useMediaQuery('(pointer: coarse)')
   const reducedMotion = useLevels((s) => s.reducedMotion)
   const camera = useThree((s) => s.camera) as PerspectiveCamera
   const size = useThree((s) => s.size)
@@ -28,6 +31,11 @@ export default function LevelCamera() {
     const def = LEVELS[index].camera
     const aspect = size.width / size.height
     const [px, py, pz] = def.position
+    const pointerX = reducedMotion || coarse ? 0 : state.pointer.x
+    const pointerY = reducedMotion || coarse ? 0 : state.pointer.y
+    const fitHeight = index === 2
+      ? aspect < 1 ? PORTAL_PORTRAIT_HEIGHT : size.height < 500 ? 6.5 : def.fitHeight
+      : def.fitHeight
 
     let tx: number, ty: number, tz: number, fov: number
     if (def.fitWidth) {
@@ -37,11 +45,11 @@ export default function LevelCamera() {
       // screen at any aspect. Pure width-fit otherwise ("directly in front").
       fov = def.fov
       const halfV = Math.tan((fov * Math.PI) / 360)
-      const FILL = def.fitHeight ? 0.84 : 0.96
+      const FILL = fitHeight ? 0.84 : 0.96
       const dW = def.fitWidth / FILL / (2 * aspect * halfV)
-      const dH = def.fitHeight ? def.fitHeight / FILL / (2 * halfV) : 0
-      tx = px + state.pointer.x * 0.25
-      ty = py + state.pointer.y * 0.15
+      const dH = fitHeight ? fitHeight / FILL / (2 * halfV) : 0
+      tx = px + pointerX * 0.25
+      ty = py + pointerY * 0.15
       tz = Math.max(dW, dH)
     } else {
       // Legacy fallback (no fit box): dolly straight back when narrower than the
@@ -49,8 +57,8 @@ export default function LevelCamera() {
       // — scaling it too would compound the pull-back into a fisheye that shrinks
       // everything to nothing on portrait.
       const fit = aspect < DESIGN_ASPECT ? DESIGN_ASPECT / Math.max(aspect, 0.4) : 1
-      tx = px + state.pointer.x * 0.4
-      ty = py + state.pointer.y * 0.2
+      tx = px + pointerX * 0.4
+      ty = py + pointerY * 0.2
       tz = pz * fit
       fov = def.fov
     }
