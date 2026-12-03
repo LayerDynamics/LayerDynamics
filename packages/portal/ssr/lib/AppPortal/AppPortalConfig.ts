@@ -11,7 +11,7 @@ export const REGISTERED_APPS: AppPortalConfigEntry[] = [
     id: 'wasmos',
     label: 'WASM_OS',
     kind: 'dynamic',
-    origin: 'https://wasmos-production.up.railway.app',
+    origin: 'https://wasmos-k9ft.onrender.com',
     serveStrategy: 'direct',
     preferredPresenter: 'dom-window',
     sandbox: [

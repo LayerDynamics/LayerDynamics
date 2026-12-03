@@ -70,15 +70,23 @@ the old values before editing so they can be restored if verification fails.
 
 ## Runtime dependencies and limits
 
-The provider registry includes WASM OS and Forge as direct external applications;
-they still require their existing hosts. Deploying this repository does not
-redeploy those applications. The demo-static fixture is served by the provider;
+The provider registry includes WASM OS and Forge as direct external applications.
+WASM OS is deployed separately from `LayerDynamics/wasm_os` using its root
+Dockerfile, Free compute, empty root directory, build context `.`, no environment
+variables, and health check `/healthz`. Its assigned URL is
+`https://wasmos-k9ft.onrender.com`; the portal registry must use this origin.
+Verify the OS boots and COOP/COEP/CORP headers are present before publishing an
+origin change. Forge keeps its existing host at `https://forge-deno.com`.
+Deploying the portfolio repository does not redeploy either external application. The demo-static fixture is served by the provider;
 demo-dynamic needs its configured upstream (currently localhost:5181),
 demo-stream needs a producer, and demo-native runs in the client. Registry
 lifecycle states do not provision or start external hosting infrastructure.
 
-Free Render services can sleep and cold-start; each service has its own runtime.
-Check current free-instance quotas before relying on continuous uptime. Do not
+Free Render services sleep after 15 idle minutes and can take about a minute to
+cold-start. The three services share 750 free instance hours per workspace per
+month, so this arrangement does not provide three continuously running instances.
+If the shared hours are exhausted, Render suspends free services until the next
+month. Each service also counts toward bandwidth and build-minute quotas. Do not
 select a paid instance or persistent disk for this free deployment.
 
 References: [Render custom domains](https://render.com/docs/custom-domains),

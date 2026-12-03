@@ -22,7 +22,7 @@ describe('negotiateTransport', () => {
   })
   it('direct → dom-window pointing at the app\'s own origin (no proxy)', () => {
     const t = negotiateTransport(m, 'wasmos')
-    expect(t).toMatchObject({ transport: 'dom-window', url: 'https://wasmos-production.up.railway.app' })
+    expect(t).toMatchObject({ transport: 'dom-window', url: 'https://wasmos-k9ft.onrender.com' })
     expect(t?.sandbox).toContain('allow-same-origin')
   })
   it('unregistered → null (never negotiate an unknown origin)', () => {
