@@ -601,10 +601,10 @@
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .landing-intro { display: none; }
-  .level-indicator { display: flex; width: auto; padding: 0 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  .level-indicator { display: flex; width: min(392px, calc(100% - 32px)); padding: 0 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
   .level-indicator__name, .level-indicator__count { display: none; }
-  .level-indicator__rail { display: flex; }
-  .level-indicator__dot { width: 72px; }
+  .level-indicator__rail { display: flex; width: 100%; }
+  .level-indicator__dot { width: auto; flex: 1; min-width: 0; padding-inline: 2px; }
   .portal-card { width: min(36vw, 320px); padding: 8px 12px; }
   .portal-card h2 { font-size: 22px; }
   .portal-card p { font-size: 16px; }

@@ -54,12 +54,13 @@ export const Languages: Story = {
   },
 }
 
-/** Third level (Other Work — the portals). */
-export const OtherWork: Story = {
+/** Third level (Live Demos — the portals). */
+export const LiveDemos: Story = {
   args: { level: 2 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    expect(canvas.getByText(/other work/i)).toBeInTheDocument()
+    expect(canvas.getByRole('button', { name: 'Go to Live Demos' })).toHaveTextContent('Live Demos')
+    expect(canvasElement.querySelector('.level-indicator__name')).toHaveTextContent('Live Demos')
     expect(canvas.getByText('03 / 04')).toBeInTheDocument()
   },
 }
@@ -79,9 +80,9 @@ export const Navigate: Story = {
   args: { level: 0 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole('button', { name: 'Go to Other Work' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to Live Demos' }))
     expect(useLevels.getState().index).toBe(2)
     expect(canvas.getByText('03 / 04')).toBeInTheDocument()
-    expect(canvas.getByRole('button', { name: 'Go to Other Work' })).toHaveAttribute('aria-current', 'step')
+    expect(canvas.getByRole('button', { name: 'Go to Live Demos' })).toHaveAttribute('aria-current', 'step')
   },
 }

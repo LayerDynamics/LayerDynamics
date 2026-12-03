@@ -16,7 +16,7 @@ export default function LandingIntro() {
         <h1>Explore the stack.</h1>
         <p>Tap a 3D logo to see the projects behind it.</p>
       </> : <>
-        <h1>Live experiments.</h1>
+        <h1>Live Demos</h1>
         <p>Open an app. Try it for yourself.</p>
       </>}
     </section>

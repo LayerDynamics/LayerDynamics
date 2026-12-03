@@ -3,7 +3,7 @@ import { useLevels, LEVELS, LEVEL_COUNT } from '../stores/useLevels'
 const LABELS: Record<string, string> = {
   hero: 'Layer Dynamics',
   languages: 'Languages',
-  otherWork: 'Other Work',
+  otherWork: 'Live Demos',
   hireMe: 'Contact',
 }
 
@@ -32,7 +32,7 @@ export default function LevelIndicator() {
             aria-label={`Go to ${LABELS[l.id]}`} aria-current={i === index ? 'step' : undefined}
             data-on={i === index || undefined}
             onClick={() => useLevels.setState({ index: i, phase: 'live', direction: null, locked: false, swapped: false })}>
-            <span className="level-indicator__short">{['Intro', 'Stack', 'Demos', 'Contact'][i]}</span>
+            <span className="level-indicator__short">{['Intro', 'Stack', 'Live Demos', 'Contact'][i]}</span>
           </button>
         ))}
       </span>

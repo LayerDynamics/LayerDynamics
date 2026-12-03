@@ -26,7 +26,7 @@ export const Languages: Story = {
 export const LiveDemos: Story = {
   parameters: { levels: { index: 2 } },
   play: async ({ canvasElement }) => {
-    expect(within(canvasElement).getByText('Live experiments.')).toBeInTheDocument()
+    expect(within(canvasElement).getByText('Live Demos')).toBeInTheDocument()
   },
 }
 export const Contact: Story = {
