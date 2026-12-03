@@ -1,9 +1,9 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useLevels, LEVEL_COUNT } from '../stores/useLevels'
 
-/** Jump straight to the Hire-Me form, which lives on the landing's final
+/** Jump straight to the contact links, which lives on the landing's final
  *  (contact) level. The Link navigates home (no-op if already there) and this
- *  snaps the level store to that level so HireMeOverlay shows. */
+ *  snaps the level store to that level so the contact overlay shows. */
 const goToHire = () =>
   useLevels.setState({
     index: LEVEL_COUNT - 1,
@@ -30,7 +30,7 @@ export default function Nav() {
           </Link>
         )}
         <Link to="/" className="nav__link" onClick={goToHire}>
-          Hire me
+          Contact
         </Link>
         <a
           className="nav__link"

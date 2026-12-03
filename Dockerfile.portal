@@ -2,9 +2,8 @@
 #
 # Production image for the @layerdynamics/portal PROVIDER (the Fastify server in
 # packages/portal/ssr). Deployed as its own Railway service alongside the static
-# apps/client site. It hosts POST /api/inquiry — the server-side Discord proxy
-# that keeps the write-capable webhook URL out of the client bundle — plus the
-# portal provider's app-serving/streaming routes.
+# apps/client site. It hosts the portal provider's negotiation, app-serving,
+# proxying, and streaming routes.
 #
 # The package builds with `tsc -b --noEmit` (type-check only) and imports .ts
 # directly, so there is no JS emit step: the server runs through `tsx`, exactly
@@ -22,7 +21,6 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 
 # Railway injects $PORT; server.ts reads it (falling back to PORTAL_PORT/5179).
-# DISCORD_WEBHOOK_URL and PORTAL_ALLOWED_ORIGIN are set as Railway service vars
-# (server-side only — NOT build args, NOT VITE_ vars).
+# Set PORTAL_ALLOWED_ORIGIN to the public portfolio origin at runtime.
 EXPOSE 5179
 CMD ["pnpm", "--filter", "@layerdynamics/portal", "exec", "tsx", "ssr/api/server.ts"]

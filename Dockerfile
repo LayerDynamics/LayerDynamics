@@ -21,21 +21,11 @@ RUN corepack enable
 COPY . .
 RUN pnpm install --frozen-lockfile
 
-# Build-time public config. Vite inlines VITE_* at build, so these must be
-# present when `vite build` runs. Railway exposes service variables as Docker
-# build args automatically; declaring them as ARG + ENV bakes them into the
-# static bundle. Both values here are genuinely safe to expose client-side:
-#   • VITE_WEB3FORMS_KEY  — a public submission key (designed for client use).
-#   • VITE_PORTAL_ORIGIN  — the portal provider's public URL; Discord delivery
-#     is proxied through it so the write-capable webhook secret stays server-side
-#     and never enters the bundle. (The webhook URL is NOT a build arg anymore.)
-#   • VITE_PORTAL_APP     — id of the registered guest app the OtherWork level
-#     windows in via PortalShowcase (e.g. `wasmos`). Unset → the showcase is inert.
-ARG VITE_WEB3FORMS_KEY
+# Public portal configuration is baked into the client by Vite at build time.
+# Render and Railway expose matching service variables as Docker build args.
 ARG VITE_PORTAL_ORIGIN
 ARG VITE_PORTAL_APP
-ENV VITE_WEB3FORMS_KEY=$VITE_WEB3FORMS_KEY \
-    VITE_PORTAL_ORIGIN=$VITE_PORTAL_ORIGIN \
+ENV VITE_PORTAL_ORIGIN=$VITE_PORTAL_ORIGIN \
     VITE_PORTAL_APP=$VITE_PORTAL_APP
 
 # Build the client (tsc -b && vite build -> apps/client/dist).

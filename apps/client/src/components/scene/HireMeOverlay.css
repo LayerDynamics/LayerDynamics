@@ -1,8 +1,5 @@
-/* The Hire-Me form overlaid on the landing's final level: DOM over the R3F
-   canvas. Transparent so the persistent 3D backdrop shows through; scrolls
-   internally (the form can exceed the viewport, especially on mobile). Sits
-   above the canvas but below the nav (z 20) and the transition curtain (z 40),
-   so the brand link stays clickable and level transitions still occlude it. */
+/* Contact links on the final level; the overlay keeps touch and keyboard input
+   scoped to its content while preserving navigation back to earlier levels. */
 .hire-overlay {
   position: fixed;
   inset: 0;
@@ -15,20 +12,39 @@
 }
 
 .hire-overlay__inner {
+  box-sizing: border-box;
   width: 100%;
   max-width: 760px;
-  /* .hireme (the form) supplies its own page padding + panel centering. */
+  margin-block: auto;
+  padding: 112px clamp(24px, 6vw, 48px) 88px;
+  text-align: center;
 }
-
-/* GitHub / email — carried over from the old 3D contact close. */
+.hire-overlay__eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.hire-overlay__title {
+  margin: 20px 0;
+  font-size: clamp(40px, 9vw, 72px);
+  line-height: 1.1;
+  color: var(--text-h);
+}
+.hire-overlay__intro {
+  font-size: clamp(16px, 2.5vw, 19px);
+  line-height: 1.7;
+  color: var(--text);
+}
 .hire-overlay__social {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
   justify-content: center;
-  margin: 4px auto 96px;
-  padding: 0 clamp(20px, 6vw, 48px);
+  margin: 36px 0 0;
+  padding: 0;
 }
 .hire-overlay__link {
   font-family: var(--mono);
@@ -36,8 +52,12 @@
   letter-spacing: 0.02em;
   color: var(--cyan);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color var(--dur) var(--ease);
 }
-.hire-overlay__link:hover {
+.hire-overlay__link:hover,
+.hire-overlay__link:focus-visible {
   color: var(--text-h);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

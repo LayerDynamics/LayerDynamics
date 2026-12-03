@@ -13,6 +13,11 @@ describe('provider app', () => {
     expect(body.apps[0].origin).toBeUndefined()
   })
 
+  it('does not expose the removed inquiry endpoint', async () => {
+    const res = await app.inject({ method: 'POST', url: '/api/inquiry', payload: {} })
+    expect(res.statusCode).toBe(404)
+  })
+
   it('health check responds', async () => {
     const res = await app.inject({ method: 'GET', url: '/healthz' })
     expect(res.statusCode).toBe(200)

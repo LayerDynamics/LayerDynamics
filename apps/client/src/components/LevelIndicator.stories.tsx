@@ -64,10 +64,10 @@ export const OtherWork: Story = {
   },
 }
 
-/** Terminal level (Hire Me): the indicator hides itself — that level is the
- *  full-screen Hire-Me form (HireMeOverlay), so the fixed counter would float
- *  over the form's fields. */
-export const HireMe: Story = {
+/** Terminal level (Contact): the indicator hides itself — that level is the
+ *  contact overlay (HireMeOverlay), so the fixed counter would float
+ *  over the contact links. */
+export const Contact: Story = {
   args: { level: 3 },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

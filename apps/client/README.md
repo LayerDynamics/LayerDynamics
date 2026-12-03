@@ -20,7 +20,7 @@ pnpm test:storybook     # browser story tests only (Chromium)
 
 Conventions:
 
-- **DOM components** (`Nav`, `HireMe/*`, `Loader`, `LensToggle`, `Level{Input,Transitions,Indicator}`)
+- **DOM components** (`Nav`, `HireMeOverlay`, `Loader`, `LensToggle`, `Level{Input,Transitions,Indicator}`)
   get interaction (`play`) assertions and `@storybook/addon-a11y` axe checks.
 - **R3F scene components** mount in a real `<Canvas frameloop="always">` via the
   `withCanvas` decorator and assert **smoke-mount** (renders without throwing; live

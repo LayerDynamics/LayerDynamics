@@ -1,7 +1,6 @@
 import Fastify, { type FastifyInstance } from 'fastify'
 import cors from '@fastify/cors'
 import { registerConfigRoute } from './routes/Config'
-import { registerInquiryRoute } from './routes/Inquiry'
 import { registerStaticRoutes } from './routes/Static'
 import { registerDynamicRoutes } from './routes/Dynamic'
 import { registerPortalRoutes } from './routes/Portal'
@@ -17,11 +16,7 @@ export interface BuildAppOptions {
 /** Compose the provider Fastify instance. Importable by tests (app.inject) and by
  *  server.ts (which adds the WebSocket channels and listens). */
 export function buildApp(opts: BuildAppOptions = {}): FastifyInstance {
-  // trustProxy: in production the provider sits behind Railway's edge proxy, so
-  // without this `req.ip` would be the proxy address and per-IP rate limiting on
-  // /api/inquiry would collapse into one shared global bucket. Trusting the proxy
-  // makes `req.ip` resolve to the real client (via X-Forwarded-For). In tests
-  // (app.inject) and local dev there's no upstream proxy, so it's a safe default.
+  // Preserve the original client address behind the deployment proxy.
   const app = Fastify({ logger: false, trustProxy: true })
   const manager = new AppPortalManager()
 
@@ -42,7 +37,6 @@ export function buildApp(opts: BuildAppOptions = {}): FastifyInstance {
 
   app.get('/healthz', async () => ({ ok: true }))
 
-  registerInquiryRoute(app)
   registerConfigRoute(app, manager)
   registerStaticRoutes(app, manager)
   registerDynamicRoutes(app, manager, opts.allowedOrigin)

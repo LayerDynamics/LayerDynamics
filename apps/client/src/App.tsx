@@ -13,7 +13,7 @@ const router = createBrowserRouter([
       { index: true, element: <Landing /> },
       { path: 'projects/:id', element: <ProjectDetail /> },
       { path: 'languages/:lang', element: <LanguageProjects /> },
-      // The Hire-Me form now lives on the landing's contact level (HireMeOverlay),
+      // The contact section lives on the landing's contact level (HireMeOverlay),
       // not a standalone page. Any stale /hire link falls through to the catch-all.
       { path: '*', element: <Navigate to="/" replace /> },
     ],

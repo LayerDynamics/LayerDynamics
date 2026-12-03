@@ -22,13 +22,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof Nav>
 
-/** Landing route ("/") — brand, "Hire me", and external GitHub link only. */
+/** Landing route ("/") — brand, "Contact", and external GitHub link only. */
 export const Landing: Story = {
   parameters: { router: { initialEntries: ['/'] } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     expect(canvas.getByRole('link', { name: /layer dynamics — home/i })).toBeInTheDocument()
-    expect(canvas.getByRole('link', { name: /hire me/i })).toBeInTheDocument()
+    expect(canvas.getByRole('link', { name: /^contact$/i })).toBeInTheDocument()
     expect(canvas.getByRole('link', { name: /github/i })).toBeInTheDocument()
     // No back-link on the landing route.
     expect(canvas.queryByRole('link', { name: /all work/i })).not.toBeInTheDocument()

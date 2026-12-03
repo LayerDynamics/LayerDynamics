@@ -4,8 +4,7 @@ import { withCanvas, withLevels } from '../../../../.storybook/decorators'
 import { sceneSmokeTest } from '../../../../.storybook/sceneTest'
 
 /**
- * Contact ("hireMe") level — terminal. It renders nothing in-canvas: the real
- * Hire-Me form is a DOM overlay on the landing (see `HireMeOverlay`), shown over
+ * Contact ("hireMe") level — terminal. It renders nothing in-canvas: the contact links is a DOM overlay on the landing (see `HireMeOverlay`), shown over
  * the persistent backdrop. This story just smoke-mounts the (empty) level.
  */
 const meta = {

@@ -127,40 +127,9 @@ export type PortalMessage =
   | { type: 'state'; portalId: string; state: PortalState }
   | { type: 'error'; portalId: string; message: string }
 
-/**
- * A contact-form inquiry forwarded to the provider's `/api/inquiry` endpoint.
- * The provider holds the Discord webhook server-side and builds the embed, so
- * the write-capable webhook URL never reaches the client bundle. All fields are
- * already human-readable strings (the client resolves project-type labels).
- */
-export interface InquiryPayload {
-  name: string
-  email: string
-  /** Human-readable project-type label (resolved client-side). */
-  projectType: string
-  /** Free-text budget, or '' when not provided. */
-  budget: string
-  message: string
-}
-
-/** Runtime guard for an inbound inquiry — rejects malformed bodies server-side. */
-export function isInquiryPayload(value: unknown): value is InquiryPayload {
-  if (typeof value !== 'object' || value === null) return false
-  const v = value as Record<string, unknown>
-  return (
-    typeof v.name === 'string' &&
-    typeof v.email === 'string' &&
-    typeof v.projectType === 'string' &&
-    typeof v.budget === 'string' &&
-    typeof v.message === 'string'
-  )
-}
-
 /** Canonical route templates. Functions take an id and return the concrete path. */
 export const ROUTES = {
   config: '/config',
-  /** Contact-form proxy: client POSTs an InquiryPayload; provider forwards to Discord. */
-  inquiry: '/api/inquiry',
   portal: (id: string) => `/portal/${id}`,
   appPortal: (appId: string, action: 'warm' | 'suspend' | 'dispose') =>
     `/app-portal/${appId}/${action}`,

@@ -4,7 +4,7 @@ const LABELS: Record<string, string> = {
   hero: 'Layer Dynamics',
   languages: 'Languages',
   otherWork: 'Other Work',
-  hireMe: 'Hire Me',
+  hireMe: 'Contact',
 }
 
 /**
@@ -18,8 +18,8 @@ export default function LevelIndicator() {
   const index = Math.min(Math.max(rawIndex, 0), LEVEL_COUNT - 1)
   const id = LEVELS[index].id
 
-  // The contact (last) level is the full-screen Hire-Me form (HireMeOverlay);
-  // the fixed indicator would float over the form's fields, so hide it there.
+  // The contact (last) level is the contact overlay (HireMeOverlay);
+  // the fixed indicator would float over the contact links, so hide it there.
   if (index === LEVEL_COUNT - 1) return null
 
   return (
