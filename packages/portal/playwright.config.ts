@@ -8,7 +8,11 @@ export default defineConfig({
   timeout: 45_000,
   fullyParallel: false,
   workers: 1,
-  use: { baseURL: 'http://localhost:5183' },
+  use: {
+    baseURL: 'http://localhost:5183',
+    // Opt into an installed browser locally; CI keeps Playwright Chromium.
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+  },
   webServer: [
     {
       command: 'pnpm dev:server',
